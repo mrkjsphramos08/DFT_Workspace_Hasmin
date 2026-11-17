@@ -1,0 +1,2 @@
+slurmstepd: error: *** JOB 44111 ON n004 CANCELLED AT 2026-11-15T22:49:12 ***
+slurmstepd: error: *** STEP 44111.0 ON n004 CANCELLED AT 2026-11-15T22:49:12 ***

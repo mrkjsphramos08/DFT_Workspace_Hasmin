@@ -4,13 +4,13 @@ ENCUT = 550
 PREC = Accurate
 EDIFF = 1E-6
 NELM = 300
-ALGO = All
+ALGO = Normal
 LREAL = Auto
 LASPH = .TRUE.
 ISMEAR = 0
 SIGMA = 0.13606
 ISPIN = 2
-MAGMOM = 18*0.0 18*1.0 36*0.0 1*2.0
+MAGMOM = 18*0.0 18*1.0 36*0.0 1*1.0
 
 # Mixer parameters to stop charge/spin sloshing
 AMIX = 0.2
