@@ -1,0 +1,84 @@
+ 
+:: initializing oneAPI environment ...
+   slurm_script: BASH_VERSION = 4.4.20(1)-release
+   args: Using "$@" for setvars.sh arguments: 
+:: advisor -- latest
+:: ccl -- latest
+:: clck -- latest
+:: compiler -- latest
+:: dal -- latest
+:: debugger -- latest
+:: dev-utilities -- latest
+:: dnnl -- latest
+:: dpcpp-ct -- latest
+:: dpl -- latest
+:: inspector -- latest
+:: ipp -- latest
+:: ippcp -- latest
+:: ipp -- latest
+:: itac -- latest
+:: mkl -- latest
+:: mpi -- latest
+:: tbb -- latest
+:: vpl -- latest
+:: vtune -- latest
+:: oneAPI environment initialized ::
+ 
+Job: 44279
+Nodes: n001
+MPI ranks: 40
+MPI launcher: /net/clusterhn.cluster.pssclabs.com/opt/intel/oneapi/mpi/2021.9.0//bin/mpiexec
+VASP executable: /home/Software/VASP/vasp.6.5.1/bin/vasp_std
+Start: 2026-11-20T09:28:38-08:00
+ running   40 mpi-ranks, on    1 nodes
+ distrk:  each k-point on   20 cores,    2 groups
+ distr:  one band on    4 cores,    5 groups
+ vasp.6.5.1 10Mar25 (build Aug 19 2025 18:05:27) complex                        
+  
+ POSCAR found type information on POSCAR LiCoO Ni
+ POSCAR found :  4 types and      73 ions
+ scaLAPACK will be used
+ -----------------------------------------------------------------------------
+|                                                                             |
+|               ----> ADVICE to this user running VASP <----                  |
+|                                                                             |
+|     You have a (more or less) 'large supercell' and for larger cells it     |
+|     might be more efficient to use real-space projection operators.         |
+|     Therefore, try LREAL= Auto in the INCAR file.                           |
+|     Mind: For very accurate calculation, you might also keep the            |
+|     reciprocal projection scheme (i.e. LREAL=.FALSE.).                      |
+|                                                                             |
+ -----------------------------------------------------------------------------
+
+ LDA part: xc-table for (Slater+PW92), standard interpolation
+ POSCAR, INCAR and KPOINTS ok, starting setup
+ FFT: planning ... GRIDC
+ FFT: planning ... GRID_SOFT
+ FFT: planning ... GRID
+ WAVECAR not read
+ entering main loop
+       N       E                     dE             d eps       ncg     rms          rms(c)
+DAV:   1     0.658817889616E+04    0.65882E+04   -0.30659E+05  9720   0.171E+03
+DAV:   2     0.672272577639E+03   -0.59159E+04   -0.55636E+04  9180   0.467E+02
+DAV:   3    -0.402904398906E+03   -0.10752E+04   -0.10423E+04  9885   0.197E+02
+DAV:   4    -0.486303104514E+03   -0.83399E+02   -0.82438E+02 10470   0.502E+01
+DAV:   5    -0.501019855764E+03   -0.14717E+02   -0.14614E+02 16020   0.143E+01    0.118E+02
+DAV:   6    -0.496432978967E+03    0.45869E+01   -0.25621E+02 12060   0.536E+01    0.145E+02
+DAV:   7    -0.450298337770E+03    0.46135E+02   -0.15376E+02 11060   0.415E+01    0.133E+02
+DAV:   8    -0.417779006447E+03    0.32519E+02   -0.83045E+01 10960   0.288E+01    0.103E+02
+DAV:   9    -0.415520155339E+03    0.22589E+01   -0.14567E+02 10270   0.347E+01    0.106E+02
+DAV:  10    -0.404151240838E+03    0.11369E+02   -0.52451E+01 10670   0.266E+01    0.872E+01
+DAV:  11    -0.402853829104E+03    0.12974E+01   -0.39317E+01 10130   0.276E+01    0.826E+01
+DAV:  12    -0.391884144081E+03    0.10970E+02   -0.20090E+01 10110   0.172E+01    0.658E+01
+DAV:  13    -0.390341006610E+03    0.15431E+01   -0.33241E+01 10590   0.125E+01    0.468E+01
+DAV:  14    -0.391878602387E+03   -0.15376E+01   -0.11021E+01  9990   0.143E+01    0.468E+01
+DAV:  15    -0.392737311917E+03   -0.85871E+00   -0.97921E+00  9860   0.127E+01    0.447E+01
+DAV:  16    -0.394860639320E+03   -0.21233E+01   -0.16964E+01 10440   0.157E+01    0.431E+01
+DAV:  17    -0.402503310714E+03   -0.76427E+01   -0.27582E+01 11130   0.156E+01    0.695E+01
+DAV:  18    -0.398677087548E+03    0.38262E+01   -0.54563E+01 11620   0.786E+00    0.248E+01
+DAV:  19    -0.397828664228E+03    0.84842E+00   -0.42758E+00 10310   0.102E+01    0.243E+01
+DAV:  20    -0.397441748637E+03    0.38692E+00   -0.41831E+00 10500   0.710E+00    0.178E+01
+DAV:  21    -0.397433798573E+03    0.79501E-02   -0.94179E-01  9450   0.342E+00    0.141E+01
+DAV:  22    -0.397672492210E+03   -0.23869E+00   -0.67561E-01  9640   0.458E+00    0.128E+01
+DAV:  23    -0.397966588820E+03   -0.29410E+00   -0.94683E-01  9905   0.383E+00    0.121E+01
+DAV:  24    -0.398221564654E+03   -0.25498E+00   -0.30029E-01 10105   0.227E+00    0.959E+00

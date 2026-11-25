@@ -1,0 +1,315 @@
+{
+  "generated_utc": "2026-11-24T13:36:18.019437+00:00",
+  "pymatgen_version": "2025.10.7",
+  "source_bulk_file": "/home/mark/LCO/01_bulk/01_bulk_vasp_final/CONTCAR",
+  "source_bulk_lattice_abc_angstrom": [
+    2.812309134654834,
+    2.812309134654834,
+    13.91540381018973
+  ],
+  "miller_index": [
+    1,
+    0,
+    4
+  ],
+  "miller_spacing_angstrom": 1.9951744680448567,
+  "thickness_request": {
+    "mode": "planes",
+    "value": 3.0
+  },
+  "vacuum_requested_angstrom": 18.0,
+  "vacuum_mode": "top",
+  "supercell": [
+    3,
+    2,
+    1
+  ],
+  "termination_index": 0,
+  "selected_termination": {
+    "termination_index": 0,
+    "pymatgen_shift": 0.5364100907098481,
+    "atoms_in_unexpanded_cell": 12,
+    "composition": {
+      "Li": 3,
+      "Co": 3,
+      "O": 6
+    },
+    "bottom_plane_species": {
+      "Li": 1,
+      "Co": 1,
+      "O": 2
+    },
+    "top_plane_species": {
+      "Li": 1,
+      "Co": 1,
+      "O": 2
+    },
+    "slab_atomic_span_angstrom": 4.135645403076575
+  },
+  "all_terminations": [
+    {
+      "termination_index": 0,
+      "pymatgen_shift": 0.5364100907098481,
+      "atoms_in_unexpanded_cell": 12,
+      "composition": {
+        "Li": 3,
+        "Co": 3,
+        "O": 6
+      },
+      "bottom_plane_species": {
+        "Li": 1,
+        "Co": 1,
+        "O": 2
+      },
+      "top_plane_species": {
+        "Li": 1,
+        "Co": 1,
+        "O": 2
+      },
+      "slab_atomic_span_angstrom": 4.135645403076575
+    }
+  ],
+  "li_origin_pre_sort_index_1_based": 31,
+  "fixed_bottom_z_groups_requested": 2,
+  "plane_tolerance_angstrom": 0.35,
+  "geometry": {
+    "atom_count": 72,
+    "species_order": [
+      "Li",
+      "Co",
+      "O"
+    ],
+    "composition": {
+      "Li": 18,
+      "Co": 18,
+      "O": 36
+    },
+    "nominal_ionic_charge_e": 0,
+    "lattice_abc_angstrom": [
+      8.4369274039645,
+      11.324456430201888,
+      22.135645403076577
+    ],
+    "lattice_angles_degrees": [
+      90.0,
+      90.0,
+      89.99999999641153
+    ],
+    "lattice_vectors_angstrom": [
+      [
+        8.4369274039645,
+        0.0,
+        0.0
+      ],
+      [
+        7.092589528199365e-10,
+        11.324456430201888,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        22.135645403076577
+      ]
+    ],
+    "slab_atomic_span_angstrom": 4.135645403076577,
+    "vacuum_geometric_gap_angstrom": 18.0,
+    "vacuum_mode": "top",
+    "vacuum_at_top_angstrom": 18.0,
+    "vacuum_at_bottom_angstrom": 0.0,
+    "minimum_periodic_atom_distance_angstrom": 1.9244055203173678,
+    "geometric_atomic_z_group_count": 3,
+    "atomic_z_groups": [
+      {
+        "group_from_bottom": 1,
+        "mean_z_angstrom": 0.07264823349343308,
+        "atom_count": 24,
+        "composition": {
+          "Li": 6,
+          "Co": 6,
+          "O": 12
+        },
+        "poscar_atom_indices_1_based": [
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72
+        ],
+        "frozen": true
+      },
+      {
+        "group_from_bottom": 2,
+        "mean_z_angstrom": 2.067822701538291,
+        "atom_count": 24,
+        "composition": {
+          "Li": 6,
+          "Co": 6,
+          "O": 12
+        },
+        "poscar_atom_indices_1_based": [
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60
+        ],
+        "frozen": true
+      },
+      {
+        "group_from_bottom": 3,
+        "mean_z_angstrom": 4.062997169583148,
+        "atom_count": 24,
+        "composition": {
+          "Li": 6,
+          "Co": 6,
+          "O": 12
+        },
+        "poscar_atom_indices_1_based": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48
+        ],
+        "frozen": false
+      }
+    ],
+    "frozen_atom_count": 48,
+    "free_atom_count": 24,
+    "frozen_atom_indices_1_based": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72
+    ],
+    "frozen_atom_species": {
+      "Li": 12,
+      "Co": 12,
+      "O": 24
+    },
+    "free_atom_species": {
+      "Li": 6,
+      "Co": 6,
+      "O": 12
+    },
+    "bottommost_group_species": {
+      "Li": 6,
+      "Co": 6,
+      "O": 12
+    },
+    "topmost_group_species": {
+      "Li": 6,
+      "Co": 6,
+      "O": 12
+    },
+    "dipol_center_fractional_z_approx": 0.09341596614349852
+  },
+  "warnings": [
+    "'3 planes' is a nominal pymatgen Miller-plane thickness request, NOT proof of three complete LiCoO2 chemical layers.",
+    "Atomic z groups use a tolerance-based geometric clustering; they are not automatically chemically complete layers.",
+    "Inspect both surface terminations visually before DFT. For an asymmetric slab, evaluate dipole correction (IDIPOL=3/LDIPOL) and vacuum convergence.",
+    "Fixing bottom 2 z groups is a starting constraint choice. Verify that fixed atoms are bulk-like and enough atoms remain free."
+  ]
+}

@@ -84,6 +84,9 @@ IBZKPT*
 REPORT*
 XDATCAR*
 PROCAR*
+AECCAR*
+LOCPOT*
+ELFCAR*
 
 # ---------------------------------------------------------------------------
 # Git recovery backup

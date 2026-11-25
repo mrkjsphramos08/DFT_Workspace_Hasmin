@@ -1,0 +1,2 @@
+System,Adatom,E0_total_eV,E_slab_eV,E_bulk_atom_eV,E_ads_eV,Mag_muB,Nearest_O,d_M_O_A,Bader_q_M_e,Delta_q_M_e,Bader_q_O_e,Delta_q_O_e,Work_Function_eV,V_vac_eV,E_fermi_eV
+Pt1_Oxygen_static,Pt,-413.11577462,-412.13034110,-6.86231237,5.876879,23.9963,O42,1.9443,10.0519,-0.0519,7.0055,-1.0055,4.5715,2.8854,-1.6861
