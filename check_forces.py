@@ -16,4 +16,4 @@ for step, b in enumerate(blocks, 1):
         for val, ok in zip(row[3:6], free[idx])
         if ok
     )
-    print(f"Step {step:2d}: max free force = {max_f:.5f} eV/A (atom {max_atom:2d}) | target < 0.01030")
+    print(f"Step {step:2d}: max free force = {max_f:.5f} eV/A (atom {max_atom:2d}) | target < 0.01")

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import html
 import os
 import re
 import numpy as np
@@ -311,7 +312,9 @@ def analyze_bond_deviations(poscar, contcar):
                     if sh_tuple <= (0, 0, 0):
                         continue
 
-                df0_s = df0 + sh; dff_s = f_final[j] - f_final[i] + sh; d_vec_fin = (dff_s - np.round(dff_s - df0_s)) @ lat_final
+                df0_s = df0 + sh
+                dff_s = f_final[j] - f_final[i] + sh
+                d_vec_fin = (dff_s - np.round(dff_s - df0_s)) @ lat_final
                 dist1 = float(np.linalg.norm(d_vec_fin))
                 raw_pairs.setdefault(pair_name, []).append(
                     (float(dist0), dist1, f"{labels[i]}-{labels[j]}")
@@ -757,6 +760,226 @@ def parse_outcar(outcar_path="OUTCAR"):
     return data
 
 
+def _format_inline_md(text):
+    """Converts inline Markdown (`code`, **bold**, *italic*, escaped pipes) into clean HTML."""
+    # Unescape markdown-escaped pipes inside table cells before HTML escaping
+    text = text.replace(r"\|", "|")
+    escaped = html.escape(text)
+    escaped = re.sub(r"`([^`]+)`", r"<code>\1</code>", escaped)
+    escaped = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", escaped)
+    escaped = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", escaped)
+    return escaped
+
+
+def _split_md_row(line):
+    """Splits a Markdown table row on unescaped '|' delimiters."""
+    placeholder = "\x00PIPE\x00"
+    temp = line.strip().strip("|").replace(r"\|", placeholder)
+    return [cell.replace(placeholder, r"\|").strip() for cell in temp.split("|")]
+
+
+def markdown_to_html(md_text, title="VASP Run Specifications"):
+    """Converts the generated Markdown report into a standalone, Drive-friendly HTML document."""
+    lines = md_text.splitlines()
+    html_parts = []
+    in_ul = False
+    table_rows = []
+
+    def flush_ul():
+        nonlocal in_ul
+        if in_ul:
+            html_parts.append("</ul>")
+            in_ul = False
+
+    def flush_table():
+        nonlocal table_rows
+        if not table_rows:
+            return
+        html_parts.append('<div class="table-wrap"><table>')
+        header_cells = _split_md_row(table_rows[0])
+        html_parts.append("<thead><tr>")
+        for cell in header_cells:
+            html_parts.append(f"<th>{_format_inline_md(cell)}</th>")
+        html_parts.append("</tr></thead><tbody>")
+
+        # Skip separator row (index 1) if it matches |---|---|
+        start_idx = 2 if len(table_rows) > 1 and re.match(r"^\|?[\s:-]+\|", table_rows[1]) else 1
+        for row in table_rows[start_idx:]:
+            cells = _split_md_row(row)
+            html_parts.append("<tr>")
+            for cell in cells:
+                html_parts.append(f"<td>{_format_inline_md(cell)}</td>")
+            html_parts.append("</tr>")
+        html_parts.append("</tbody></table></div>")
+        table_rows = []
+
+    for line in lines:
+        stripped = line.strip()
+
+        if stripped.startswith("|") and stripped.endswith("|"):
+            flush_ul()
+            table_rows.append(stripped)
+            continue
+        else:
+            flush_table()
+
+        if not stripped:
+            flush_ul()
+            continue
+
+        if stripped.startswith("# "):
+            flush_ul()
+            html_parts.append(f"<h1>{_format_inline_md(stripped[2:])}</h1>")
+        elif stripped.startswith("## "):
+            flush_ul()
+            html_parts.append(f"<h2>{_format_inline_md(stripped[3:])}</h2>")
+        elif stripped.startswith("### "):
+            flush_ul()
+            html_parts.append(f"<h3>{_format_inline_md(stripped[4:])}</h3>")
+        elif stripped.startswith("- "):
+            if not in_ul:
+                html_parts.append("<ul>")
+                in_ul = True
+            html_parts.append(f"<li>{_format_inline_md(stripped[2:])}</li>")
+        else:
+            flush_ul()
+            html_parts.append(f"<p>{_format_inline_md(stripped)}</p>")
+
+    flush_table()
+    flush_ul()
+
+    body_content = "\n".join(html_parts)
+    safe_title = html.escape(title)
+
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{safe_title}</title>
+<style>
+  :root {{
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --accent: #1d4ed8;
+    --accent-soft: #eff6ff;
+    --code-bg: #f1f5f9;
+    --row-alt: #f8fafc;
+  }}
+  * {{
+    box-sizing: border-box;
+  }}
+  body {{
+    margin: 0;
+    padding: 24px 16px;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+    font-size: 14px;
+  }}
+  .container {{
+    max-width: 1050px;
+    margin: 0 auto;
+    background: var(--card);
+    padding: 32px 36px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+  }}
+  h1 {{
+    margin-top: 0;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--accent);
+    font-size: 1.65rem;
+    color: var(--text);
+  }}
+  h2 {{
+    margin-top: 28px;
+    margin-bottom: 12px;
+    padding: 6px 12px;
+    background: var(--accent-soft);
+    border-left: 4px solid var(--accent);
+    font-size: 1.15rem;
+    color: var(--text);
+    border-radius: 0 4px 4px 0;
+  }}
+  h3 {{
+    margin-top: 20px;
+    margin-bottom: 8px;
+    font-size: 1rem;
+    color: var(--muted);
+  }}
+  ul {{
+    margin: 8px 0 16px 0;
+    padding-left: 22px;
+  }}
+  li {{
+    margin-bottom: 6px;
+  }}
+  code {{
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 0.9em;
+    background: var(--code-bg);
+    padding: 2px 5px;
+    border-radius: 4px;
+    color: #0f172a;
+    border: 1px solid #e2e8f0;
+  }}
+  .table-wrap {{
+    overflow-x: auto;
+    margin: 12px 0 18px 0;
+  }}
+  table {{
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }}
+  th, td {{
+    border: 1px solid var(--border);
+    padding: 8px 11px;
+    text-align: left;
+    vertical-align: top;
+  }}
+  th {{
+    background: #1e293b;
+    color: #ffffff;
+    font-weight: 600;
+    white-space: nowrap;
+  }}
+  tbody tr:nth-child(even) {{
+    background: var(--row-alt);
+  }}
+  tbody tr:hover {{
+    background: #f1f5f9;
+  }}
+  @media print {{
+    body {{
+      background: #ffffff;
+      padding: 0;
+    }}
+    .container {{
+      box-shadow: none;
+      border: none;
+      padding: 0;
+      max-width: 100%;
+    }}
+  }}
+</style>
+</head>
+<body>
+  <div class="container">
+    {body_content}
+  </div>
+</body>
+</html>
+"""
+
+
 def build_report():
     folder_name = os.path.basename(os.getcwd())
     incar = parse_incar()
@@ -1038,11 +1261,17 @@ def build_report():
 
     report_text = "\n".join(lines) + "\n"
     out_md = f"{folder_name}_specs.md"
-    with open(out_md, "w") as f:
+    with open(out_md, "w", encoding="utf-8") as f:
         f.write(report_text)
 
+    out_html = f"{folder_name}_specs.html"
+    html_report = markdown_to_html(report_text, title=f"VASP Run Specifications: {folder_name}")
+    with open(out_html, "w", encoding="utf-8") as f:
+        f.write(html_report)
+
     print(report_text)
-    print(f"[Saved report to {os.path.abspath(out_md)}]")
+    print(f"[Saved Markdown report to {os.path.abspath(out_md)}]")
+    print(f"[Saved HTML report to {os.path.abspath(out_html)}]")
 
 
 if __name__ == "__main__":
