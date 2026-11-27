@@ -36,6 +36,7 @@ IBRION = 2          # Conjugate-gradient algorithm for ionic relaxation
 ISIF   = 2          # Relax ionic positions only; keep cell shape and vacuum fixed
 NSW    = 100        # Maximum number of ionic relaxation steps
 EDIFFG = -0.01      # Force convergence criterion: stop when all free forces < 0.01 eV/A
+POTIM    = 0.1 
 
 # === Parallelization & File I/O ===
 KPAR   = 2          # Distribute k-points across 2 groups

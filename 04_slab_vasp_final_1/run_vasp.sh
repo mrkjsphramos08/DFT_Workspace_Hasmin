@@ -4,7 +4,7 @@
 #SBATCH --partition=high
 #SBATCH --exclude=n001
 #SBATCH --nodes=1
-#SBATCH --ntasks=32
+#SBATCH --ntasks=40
 #SBATCH --cpus-per-task=1
 #SBATCH --output=Output.%j.out
 #SBATCH --error=Error.%j.err
@@ -15,8 +15,8 @@ if [[ -z ${SLURM_JOB_ID:-} || -z ${SLURM_SUBMIT_DIR:-} ]]; then
     echo 'Run this script through sbatch from the calculation directory.' >&2
     exit 2
 fi
-if [[ ${SLURM_NTASKS:-0} != 32 || ${SLURM_CPUS_PER_TASK:-1} != 1 || ${SLURM_JOB_NUM_NODES:-${SLURM_NNODES:-0}} != 1 ]]; then
-    echo 'Expected one node, 32 MPI ranks, and one CPU per rank.' >&2
+if [[ ${SLURM_NTASKS:-0} != 40 || ${SLURM_CPUS_PER_TASK:-1} != 1 || ${SLURM_JOB_NUM_NODES:-${SLURM_NNODES:-0}} != 1 ]]; then
+    echo 'Expected one node, 40 MPI ranks, and one CPU per rank.' >&2
     exit 2
 fi
 
