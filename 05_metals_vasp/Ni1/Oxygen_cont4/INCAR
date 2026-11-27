@@ -4,6 +4,7 @@ ENCUT = 550
 PREC = Accurate
 EDIFF = 1E-6
 NELM = 500
+NELMDL   = 0
 ALGO = Normal
 LREAL = Auto
 LASPH = .TRUE.
@@ -13,10 +14,10 @@ ISPIN = 2
 MAGMOM = 18*0.0 18*1.0 36*0.0 1*1.0
 
 # Mixer parameters to stop charge/spin sloshing
-AMIX = 0.2
-BMIX = 0.0001
-AMIX_MAG = 0.8
-BMIX_MAG = 0.0001
+AMIX     = 0.2
+BMIX     = 1.0
+AMIX_MAG = 0.4
+BMIX_MAG = 1.0
 
 # DFT+U (Order matches POSCAR: Li, Co, O, Ni)
 LDAU = .TRUE.
@@ -32,7 +33,7 @@ ISIF = 2
 NSW = 100
 EDIFFG = -0.0103
 PSTRESS = 0
-LDIPOL = .TRUE.
+LDIPOL = .FALSE.
 IDIPOL = 3
 DIPOL = 0.5 0.5 0.0935
 KPAR = 1
