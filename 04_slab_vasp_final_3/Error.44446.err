@@ -1,0 +1,3 @@
+slurmstepd: error: *** STEP 44446.0 ON n005 CANCELLED AT 2026-12-02T20:02:07 ***
+slurmstepd: error: *** JOB 44446 ON n005 CANCELLED AT 2026-12-02T20:02:07 ***
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.

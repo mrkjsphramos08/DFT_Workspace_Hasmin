@@ -25,12 +25,6 @@ LMAXMIX  = 4                     # Pass up to l=4 (d-orbital) density to mixer
 IVDW   = 12         # Grimme DFT-D3 dispersion correction with Becke-Johnson damping
 IDIPOL = 3          # Post-SCF dipole energy correction along the z (vacuum) direction
 
-# === Add linear charge/spin mixing ===
-AMIX     = 0.2       # Reduce charge density mixing step (default: 0.4)
-BMIX     = 0.0001    # Disable Kerker screening for slab+vacuum geometry (default: 1.0)
-AMIX_MAG = 0.8       # Reduce magnetization density mixing step (default: 1.6)
-BMIX_MAG = 0.0001    # Disable magnetic Kerker screening (default: 1.0)
-
 # === Ionic Relaxation ===
 IBRION = 2          # Conjugate-gradient algorithm for ionic relaxation
 ISIF   = 2          # Relax ionic positions only; keep cell shape and vacuum fixed

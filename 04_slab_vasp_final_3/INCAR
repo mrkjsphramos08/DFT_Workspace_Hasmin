@@ -1,0 +1,39 @@
+# === General & Electronic Accuracy ===
+SYSTEM = LiCoO2_104_slab_3x2_PBE_U3.2_D3   # Job label written to OUTCAR
+GGA    = PE         # PBE exchange-correlation functional
+ENCUT  = 550        # Plane-wave kinetic energy cutoff (eV)
+PREC   = Accurate   # High-precision FFT grids to prevent wrap-around errors
+EDIFF  = 1E-6       # Electronic SCF energy convergence threshold (eV)
+NELM   = 500        # Maximum electronic SCF iterations per ionic step
+ALGO   = Normal     # Blocked-Davidson electronic minimization
+LREAL  = .FALSE.    # Evaluate projectors in reciprocal space
+LASPH  = .TRUE.     # Include non-spherical PAW terms (required for DFT+U)
+ISMEAR = 0          # Gaussian smearing
+SIGMA  = 0.1        # Smearing width (eV)
+
+# === Spin Polarization & DFT+U ===
+ISPIN    = 2                     # Spin-polarized calculation
+MAGMOM   = 18*0.0 18*1.0 36*0.0  # Initial magnetic moments: 18 Li, 18 Co, 36 O (uB)
+LDAU     = .TRUE.                # Enable Hubbard U correction
+LDAUTYPE = 2                     # Dudarev's approach (U_eff = U - J)
+LDAUL    = -1 2 -1               # Orbital channel corrected: none (Li), d (Co), none (O)
+LDAUU    = 0 3.2 0               # On-site Coulomb U parameter (3.2 eV on Co d)
+LDAUJ    = 0 0 0                 # On-site exchange J parameter (eV)
+LMAXMIX  = 4                     # Pass up to l=4 (d-orbital) density to mixer
+
+# === Dispersion & Dipole Correction ===
+IVDW   = 12         # Grimme DFT-D3 dispersion correction with Becke-Johnson damping
+IDIPOL = 3          # Post-SCF dipole energy correction along the z (vacuum) direction
+
+# === Ionic Relaxation ===
+IBRION = 1          # Conjugate-gradient algorithm for ionic relaxation
+ISIF   = 2          # Relax ionic positions only; keep cell shape and vacuum fixed
+NSW    = 100      # Maximum number of ionic relaxation steps
+EDIFFG = -0.01      # Force convergence criterion: stop when all free forces < 0.01 eV/A
+POTIM    = 0.1 
+
+# === Parallelization & File I/O ===
+KPAR   = 2          # Distribute k-points across 2 groups
+NCORE  = 4          # Number of cores working on each orbital
+ISTART = 0          # Start fresh without reading an existing WAVECAR
+ICHARG = 2          # Initialize charge density from superposition of atomic charges
