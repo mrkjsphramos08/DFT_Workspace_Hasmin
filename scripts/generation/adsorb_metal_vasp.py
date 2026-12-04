@@ -32,7 +32,7 @@ if str(PROJECT_ROOT) not in sys.path:
 from lco.adsorption_sites import SITE_SPECS
 from lco.ase_io import freeze_by_z
 
-DEFAULT_SLAB_PATH = PROJECT_ROOT / "04_slab_vasp_new" / "CONTCAR"
+DEFAULT_SLAB_PATH = PROJECT_ROOT / "04_slab_vasp_final_3" / "CONTCAR"
 DEFAULT_PP_PATH = Path(os.environ.get("VASP_PP_PATH", "/home/mark/vasp_paw_library/PBE64"))
 
 # Default PAW potential mapping

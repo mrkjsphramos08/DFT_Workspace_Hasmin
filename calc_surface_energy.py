@@ -3,11 +3,11 @@ import re
 import numpy as np
 
 BULK_DIR = "01_bulk_vasp_final"
-SLAB_DIR = "04_slab_vasp_final_2"
+SLAB_DIR = "04_slab_vasp_final_3"
 # If SLAB_DIR is a restart, point this to the initial unrelaxed run (or a static
 # NSW=0 run on the bulk-cleaved slab with matching INCAR/KPOINTS). Set to None
 # only if SLAB_DIR started directly from the unrelaxed bulk-cleaved POSCAR.
-UNRELAXED_SLAB_DIR = "04_slab_vasp_final"
+UNRELAXED_SLAB_DIR = "04_slab_vasp_final_1"
 
 EV_A2_TO_J_M2 = 16.02176634
 
